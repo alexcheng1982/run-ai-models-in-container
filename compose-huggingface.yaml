@@ -1,0 +1,37 @@
+
+services:
+  model-runner:
+    image: iverly/llamafile-docker
+    volumes:
+      - model-files:/models
+    command:
+      - "--server"  
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "8080"
+      - "--nobrowser"
+      - "-t"
+      - "10"
+      - "-np"
+      - "4"
+      - "--model"
+      - "/models/Qwen3-0.6B-Q8_0.gguf"
+    ports:
+      - "8180:8080"
+
+  model-downloader:
+    image: ghcr.io/alexcheng1982/model-downloader
+    restart: "no"
+    volumes:
+      - model-files:/models
+    command: 
+      - "hf"
+      - "download"
+      - "unsloth/Qwen3-0.6B-GGUF"
+      - "Qwen3-0.6B-Q8_0.gguf"
+      - "--local-dir"
+      - "/models"
+
+volumes:
+  model-files: 
