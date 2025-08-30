@@ -19,6 +19,9 @@ services:
       - "/models/Qwen3-0.6B-Q8_0.gguf"
     ports:
       - "8180:8080"
+    depends_on:
+      model-downloader:
+        condition: service_completed_successfully   
 
   model-downloader:
     image: ghcr.io/alexcheng1982/model-downloader
