@@ -1,27 +1,22 @@
-
 services:
   model-runner:
-    image: iverly/llamafile-docker
+    image: ghcr.io/ggml-org/llama.cpp:server
     volumes:
       - model-files:/models
     command:
-      - "--server"  
       - "--host"
       - "0.0.0.0"
       - "--port"
       - "8080"
-      - "--nobrowser"
-      - "-t"
-      - "10"
-      - "-np"
-      - "4"
-      - "--model"
+      - "-n"
+      - "512"
+      - "-m"
       - "/models/Qwen3-0.6B-Q8_0.gguf"
     ports:
       - "8180:8080"
     depends_on:
       model-downloader:
-        condition: service_completed_successfully   
+        condition: service_completed_successfully    
 
   model-downloader:
     image: ghcr.io/alexcheng1982/model-downloader
@@ -29,11 +24,12 @@ services:
     volumes:
       - model-files:/models
     command: 
-      - "hf"
+      - "modelscope"
       - "download"
+      - "--model"
       - "unsloth/Qwen3-0.6B-GGUF"
-      - "Qwen3-0.6B-Q8_0.gguf"
-      - "--local-dir"
+      - "Qwen3-0.6B-Q4_0.gguf"
+      - "--local_dir"
       - "/models"
 
 volumes:

@@ -1,4 +1,3 @@
-
 services:
   model-runner:
     image: iverly/llamafile-docker
